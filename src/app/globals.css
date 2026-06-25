@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #050505;
+  --muted: #f5f5f3;
+  --line: #dfdfd8;
+  --silver: #c6c7c3;
+  --ink: #111111;
+  --soft-ink: #57534e;
+  --champagne: #f0ece3;
+  --charcoal: #090909;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #111;
+  color: #fff;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.container-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(22px);
+}
+
+.light-glass {
+  border: 1px solid rgba(15, 15, 15, 0.08);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 18px 60px rgba(15, 15, 15, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.luxury-card {
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 18px 55px rgba(15, 15, 15, 0.06);
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+
+.luxury-card:hover {
+  transform: translateY(-6px);
+  border-color: #bfbfb8;
+  box-shadow: 0 30px 80px rgba(15, 15, 15, 0.12);
+}
+
+.dark-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+}
+
+.nav-blur {
+  border-bottom: 1px solid rgba(10, 10, 10, 0.08);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+}
+
+.hero-sheen {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.98)),
+    radial-gradient(circle at 78% 26%, rgba(230, 228, 220, 0.78), transparent 30%),
+    #ffffff;
+}
+
+.grain::after {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: 0.12;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.perfume-shadow {
+  filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.22));
+}
+
+.floating-particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
+  animation: particleDrift 8s ease-in-out infinite;
+}
+
+.luxury-scrollbar::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.luxury-scrollbar::-webkit-scrollbar-thumb {
+  background: #232323;
+  border-radius: 999px;
+}
+
+.animated-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.admin-bg {
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.14), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(198, 199, 195, 0.16), transparent 38%),
+    #070707;
+}
+
+@keyframes particleDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translate3d(12px, -34px, 0) scale(1.4);
+    opacity: 1;
+  }
+}
+
+@keyframes slowPan {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, 1%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.slow-pan {
+  animation: slowPan 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
