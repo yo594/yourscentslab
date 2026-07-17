@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 type ThreeBottleProps = {
@@ -9,6 +9,7 @@ type ThreeBottleProps = {
 
 export function ThreeBottle({ dark = false }: ThreeBottleProps) {
   const mountRef = useRef<HTMLDivElement>(null);
+  const [canvasReady, setCanvasReady] = useState(false);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -16,14 +17,23 @@ export function ThreeBottle({ dark = false }: ThreeBottleProps) {
       return;
     }
 
+    const loadingTimer = window.setTimeout(() => setCanvasReady(false), 0);
+
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
     camera.position.set(0, 0.35, 7);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      return;
+    }
+
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearAlpha(0);
     mount.appendChild(renderer.domElement);
+    const readyTimer = window.setTimeout(() => setCanvasReady(true), 0);
 
     const group = new THREE.Group();
     scene.add(group);
@@ -128,6 +138,8 @@ export function ThreeBottle({ dark = false }: ThreeBottleProps) {
 
     return () => {
       window.cancelAnimationFrame(raf);
+      window.clearTimeout(loadingTimer);
+      window.clearTimeout(readyTimer);
       mount.removeEventListener("pointermove", handlePointer);
       window.removeEventListener("resize", resize);
       renderer.dispose();
@@ -146,6 +158,33 @@ export function ThreeBottle({ dark = false }: ThreeBottleProps) {
     };
   }, [dark]);
 
-  return <div ref={mountRef} className="h-full min-h-[320px] w-full" aria-hidden="true" />;
+  return (
+    <div className="relative h-full min-h-[320px] w-full" aria-hidden="true">
+      <div ref={mountRef} className="absolute inset-0" />
+      {!canvasReady ? <BottleFallback dark={dark} /> : null}
+    </div>
+  );
 }
 
+function BottleFallback({ dark }: { dark: boolean }) {
+  return (
+    <div className="absolute inset-0 grid place-items-center overflow-hidden">
+      <div className="fallback-orbit">
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className={`fallback-bottle ${dark ? "fallback-bottle-dark" : ""}`}>
+        <div className="fallback-cap" />
+        <div className="fallback-neck" />
+        <div className="fallback-glass">
+          <div className="fallback-label">
+            <span>YSL</span>
+            <small>EXTRAIT</small>
+          </div>
+        </div>
+        <div className="fallback-base" />
+      </div>
+    </div>
+  );
+}

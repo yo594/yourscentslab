@@ -48,6 +48,7 @@ import {
   products as baseProducts
 } from "@/lib/data";
 import type { Product } from "@/lib/data";
+import { ThreeBottle } from "@/components/three-bottle";
 
 const dateOptions = [
   "Today",
@@ -163,10 +164,15 @@ export function AdminDashboard() {
 
   if (!unlocked) {
     return (
-      <main className="admin-bg grid min-h-screen place-items-center p-6 text-white">
+      <main className="admin-bg grid min-h-screen place-items-center px-6 pt-32 pb-6 text-white">
         <div className="glass-panel w-full max-w-md rounded-lg p-8">
-          <div className="mb-7 grid h-14 w-14 place-items-center rounded-full bg-white text-black">
-            <Lock />
+          <div className="mb-7 grid grid-cols-[64px_1fr] items-center gap-4">
+            <div className="grid h-14 w-14 place-items-center rounded-full bg-white text-black">
+              <Lock />
+            </div>
+            <div className="h-24 overflow-hidden rounded-lg border border-white/10 bg-white/[0.03]">
+              <ThreeBottle dark />
+            </div>
           </div>
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-400">
             Secure Admin Dashboard
@@ -205,8 +211,8 @@ export function AdminDashboard() {
   }
 
   return (
-    <main className="admin-bg min-h-screen text-white">
-      <div className="grid min-h-screen lg:grid-cols-[290px_1fr]">
+    <main className="admin-bg min-h-screen pt-28 text-white">
+      <div className="grid min-h-[calc(100vh-7rem)] lg:grid-cols-[290px_1fr]">
         <aside className="border-b border-white/10 p-5 lg:border-b-0 lg:border-r">
           <div className="font-display text-2xl tracking-[0.12em]">YOUR SCENTS LAB</div>
           <nav className="mt-8 grid gap-2">
@@ -229,11 +235,16 @@ export function AdminDashboard() {
 
         <section className="luxury-scrollbar max-h-screen overflow-auto p-5 lg:p-8">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-            <div>
+            <div className="grid gap-5 sm:grid-cols-[1fr_180px] sm:items-center">
+              <div>
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-500">
                 Enterprise Command Center
               </p>
               <h1 className="font-display mt-2 text-5xl">Admin Dashboard</h1>
+              </div>
+              <div className="hidden h-32 overflow-hidden rounded-lg border border-white/10 bg-white/[0.03] sm:block">
+                <ThreeBottle dark />
+              </div>
             </div>
             <div className="flex flex-wrap gap-2">
               {dateOptions.map((option) => (
@@ -789,4 +800,3 @@ function DataTable({
     </div>
   );
 }
-

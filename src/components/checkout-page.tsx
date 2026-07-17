@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Banknote, CreditCard, Landmark, ShieldCheck } from "lucide-react";
 import { useCart } from "@/lib/use-cart";
 import { trackPixelEvent } from "@/lib/meta-pixel";
+import { ThreeBottle } from "@/components/three-bottle";
 
 const paymentMethods = [
   { label: "Cash On Delivery", icon: Banknote },
@@ -17,23 +18,21 @@ export function CheckoutPage() {
   const { subtotal, items, clearCart } = useCart();
   const [payment, setPayment] = useState(paymentMethods[0].label);
   const [placed, setPlaced] = useState(false);
-  const total = subtotal ? subtotal + 18 + subtotal * 0.082 : 354.6;
+  const hasItems = items.length > 0;
+  const shipping = hasItems ? 18 : 0;
+  const tax = subtotal * 0.082;
+  const total = subtotal + shipping + tax;
 
   return (
     <main className="min-h-screen bg-white text-black">
-      <div className="container-shell flex items-center justify-between py-8">
-        <Link href="/" className="font-display text-2xl tracking-[0.12em]">
-          YOUR SCENTS LAB
-        </Link>
-        <Link href="/cart" className="rounded-full border border-black px-5 py-3 text-sm">
-          Cart
-        </Link>
-      </div>
-      <section className="container-shell grid gap-8 pb-20 lg:grid-cols-[1fr_380px]">
+      <section className="container-shell grid gap-8 pt-28 pb-20 sm:pt-32 lg:grid-cols-[1fr_380px]">
         <form
           className="rounded-lg border border-neutral-200 p-6 md:p-8"
           onSubmit={(event) => {
             event.preventDefault();
+            if (!hasItems) {
+              return;
+            }
             trackPixelEvent("Purchase", { value: total, currency: "USD" });
             clearCart();
             setPlaced(true);
@@ -42,7 +41,15 @@ export function CheckoutPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.32em] text-neutral-500">
             Professional Checkout
           </p>
-          <h1 className="font-display mt-3 text-6xl">Complete your order.</h1>
+          <h1 className="font-display mt-3 text-5xl sm:text-6xl">Complete your order.</h1>
+          {!hasItems ? (
+            <div className="mt-6 rounded-lg border border-neutral-200 bg-[#f7f7f4] p-5 text-sm text-neutral-700">
+              Your cart is empty. Add a fragrance before placing an order.
+              <Link href="/shop" className="ml-2 font-semibold text-black underline">
+                Shop now
+              </Link>
+            </div>
+          ) : null}
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {["Name", "Phone", "Email", "Address", "City", "Country"].map((field) => (
               <label key={field} className={field === "Address" ? "md:col-span-2" : ""}>
@@ -73,7 +80,10 @@ export function CheckoutPage() {
               ))}
             </div>
           </div>
-          <button className="mt-8 h-13 rounded-full bg-black px-8 text-sm font-semibold uppercase tracking-[0.16em] text-white">
+          <button
+            disabled={!hasItems}
+            className="mt-8 h-13 rounded-full bg-black px-8 text-sm font-semibold uppercase tracking-[0.16em] text-white disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:text-neutral-500"
+          >
             Place Order
           </button>
           {placed ? (
@@ -83,23 +93,26 @@ export function CheckoutPage() {
           ) : null}
         </form>
         <aside className="h-fit rounded-lg bg-black p-6 text-white">
+          <div className="mb-6 h-56 overflow-hidden rounded-lg border border-white/10 bg-white/[0.03]">
+            <ThreeBottle dark />
+          </div>
           <h2 className="font-display text-4xl">Order</h2>
           <div className="mt-6 space-y-4 text-sm text-neutral-300">
             <div className="flex justify-between">
               <span>Items</span>
-              <span>{items.length || 2}</span>
+              <span>{items.length}</span>
             </div>
             <div className="flex justify-between">
               <span>Subtotal</span>
-              <span>${(subtotal || 300).toFixed(2)}</span>
+              <span>${subtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between">
               <span>Shipping</span>
-              <span>$18.00</span>
+              <span>${shipping.toFixed(2)}</span>
             </div>
             <div className="flex justify-between">
               <span>Estimated tax</span>
-              <span>${((subtotal || 300) * 0.082).toFixed(2)}</span>
+              <span>${tax.toFixed(2)}</span>
             </div>
             <div className="border-t border-white/10 pt-5 text-lg font-semibold text-white">
               <div className="flex justify-between">
@@ -113,4 +126,3 @@ export function CheckoutPage() {
     </main>
   );
 }
-

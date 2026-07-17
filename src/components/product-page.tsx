@@ -29,15 +29,7 @@ export function ProductPage({ product }: ProductPageProps) {
 
   return (
     <main className="min-h-screen bg-white text-black">
-      <div className="container-shell flex items-center justify-between py-8">
-        <Link href="/" className="font-display text-2xl tracking-[0.12em]">
-          YOUR SCENTS LAB
-        </Link>
-        <Link href="/cart" className="rounded-full bg-black px-5 py-3 text-sm text-white">
-          Cart
-        </Link>
-      </div>
-      <section className="container-shell grid gap-10 pb-16 lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="container-shell grid gap-10 pt-28 pb-16 sm:pt-32 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
           <motion.div
             className="relative aspect-[4/5] overflow-hidden rounded-lg bg-[#f6f3ee]"
@@ -71,7 +63,7 @@ export function ProductPage({ product }: ProductPageProps) {
           <p className="text-xs font-semibold uppercase tracking-[0.32em] text-neutral-500">
             {product.category}
           </p>
-          <h1 className="font-display mt-4 text-6xl leading-none">{product.name}</h1>
+          <h1 className="font-display mt-4 text-5xl leading-none sm:text-6xl">{product.name}</h1>
           <div className="mt-5 flex items-center gap-2">
             <Star size={18} className="fill-black" />
             <span className="font-semibold">{product.rating}</span>
@@ -232,4 +224,3 @@ function NoteBlock({ title, notes }: { title: string; notes: string[] }) {
     </div>
   );
 }
-

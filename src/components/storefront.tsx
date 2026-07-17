@@ -4,15 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  Heart,
-  Menu,
-  Search,
-  ShoppingBag,
-  Sparkles,
-  User,
-  X
-} from "lucide-react";
+import { Sparkles } from "lucide-react";
 import {
   atelierImage,
   categories,
@@ -22,25 +14,11 @@ import {
   products,
   reviews
 } from "@/lib/data";
-import { useCart } from "@/lib/use-cart";
 import { ProductCard } from "@/components/product-card";
 import { ThreeBottle } from "@/components/three-bottle";
 import { trackPixelEvent } from "@/lib/meta-pixel";
 
-const navItems = [
-  { label: "Home", href: "/" },
-  { label: "Shop", href: "/shop" },
-  { label: "Best Sellers", href: "/shop?category=Best%20Sellers" },
-  { label: "Men's Perfumes", href: "/shop?gender=Men" },
-  { label: "Women's Perfumes", href: "/shop?gender=Women" },
-  { label: "New Arrivals", href: "/shop?category=New%20Arrivals" },
-  { label: "About Us", href: "/#about" },
-  { label: "Contact Us", href: "/#contact" }
-];
-
 export function Storefront() {
-  const { count } = useCart();
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
   useEffect(() => {
@@ -52,67 +30,7 @@ export function Storefront() {
 
   return (
     <main className="bg-white text-black">
-      <header className="nav-blur fixed inset-x-0 top-0 z-50">
-        <div className="container-shell flex min-h-20 items-center justify-between gap-5">
-          <Link href="/" className="font-display text-2xl font-semibold tracking-[0.12em]">
-            YOUR SCENTS LAB
-          </Link>
-          <nav className="hidden items-center gap-5 text-[13px] font-medium uppercase tracking-[0.18em] text-neutral-700 xl:flex">
-            {navItems.map((item) => (
-              <Link key={item.label} href={item.href} className="transition hover:text-black">
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="hidden items-center gap-3 lg:flex">
-            <label className="flex h-11 min-w-[220px] items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 text-sm text-neutral-500">
-              <Search size={16} />
-              <input
-                aria-label="Search fragrances"
-                className="w-full bg-transparent outline-none"
-                placeholder="Search scents"
-              />
-            </label>
-            <IconLink href="/shop" label="Wishlist">
-              <Heart size={18} />
-            </IconLink>
-            <IconLink href="/cart" label="Cart">
-              <ShoppingBag size={18} />
-              {count > 0 ? (
-                <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-black px-1 text-[10px] text-white">
-                  {count}
-                </span>
-              ) : null}
-            </IconLink>
-            <IconLink href="/admin" label="Account">
-              <User size={18} />
-            </IconLink>
-          </div>
-          <button
-            className="rounded-full border border-neutral-200 p-3 lg:hidden"
-            onClick={() => setMobileOpen((current) => !current)}
-            aria-label="Toggle menu"
-            title="Menu"
-          >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-        {mobileOpen ? (
-          <div className="border-t border-neutral-200 bg-white px-5 py-5 lg:hidden">
-            <div className="grid gap-3 text-sm uppercase tracking-[0.18em]">
-              {navItems.map((item) => (
-                <Link key={item.label} href={item.href} onClick={() => setMobileOpen(false)}>
-                  {item.label}
-                </Link>
-              ))}
-              <Link href="/cart">Cart</Link>
-              <Link href="/admin">Account</Link>
-            </div>
-          </div>
-        ) : null}
-      </header>
-
-      <section className="hero-sheen grain relative min-h-[92vh] overflow-hidden pt-24">
+      <section className="hero-sheen grain relative min-h-screen overflow-hidden pt-28 sm:pt-32">
         <div className="absolute inset-0">
           <Image
             src={heroImage}
@@ -120,11 +38,11 @@ export function Storefront() {
             fill
             priority
             sizes="100vw"
-            className="slow-pan object-cover opacity-28"
+            className="slow-pan object-cover opacity-38"
           />
           {!videoError ? (
             <video
-              className="absolute inset-0 h-full w-full object-cover opacity-35 mix-blend-multiply"
+              className="absolute inset-0 h-full w-full object-cover opacity-22 mix-blend-multiply"
               autoPlay
               muted
               loop
@@ -135,7 +53,8 @@ export function Storefront() {
               <source src={heroVideo} type="video/mp4" />
             </video>
           ) : null}
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-white/35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/88 to-white/48" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white to-transparent" />
         </div>
         {Array.from({ length: 12 }).map((_, index) => (
           <span
@@ -148,21 +67,21 @@ export function Storefront() {
             }}
           />
         ))}
-        <div className="container-shell relative grid min-h-[calc(92vh-6rem)] items-center gap-10 py-12 lg:grid-cols-[1fr_520px]">
+        <div className="container-shell relative grid min-h-[calc(100svh-7rem)] items-center gap-8 py-8 sm:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(360px,520px)]">
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="max-w-3xl"
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em]">
+            <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-black/10 bg-white/75 px-4 py-2 text-[11px] font-semibold uppercase tracking-normal sm:text-xs sm:tracking-[0.22em]">
               <Sparkles size={15} />
               Luxury perfume house
             </div>
-            <h1 className="font-display text-6xl leading-[0.92] tracking-normal sm:text-7xl lg:text-8xl">
+            <h1 className="font-display max-w-[760px] text-[3.6rem] leading-[0.92] tracking-normal sm:text-7xl lg:text-[7.4rem]">
               YOUR SCENTS LAB
             </h1>
-            <p className="mt-6 max-w-2xl text-xl leading-8 text-neutral-700 sm:text-2xl">
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-neutral-700 sm:text-2xl">
               Crafted For Those Who Leave A Lasting Impression
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -184,7 +103,7 @@ export function Storefront() {
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.1 }}
-            className="relative h-[440px] lg:h-[590px]"
+            className="relative mx-auto h-[320px] w-full max-w-[520px] sm:h-[460px] lg:h-[590px]"
           >
             <ThreeBottle />
           </motion.div>
@@ -220,7 +139,7 @@ export function Storefront() {
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-neutral-400">
               Featured Collection
             </p>
-            <h2 className="font-display mt-4 text-5xl leading-tight sm:text-6xl">
+            <h2 className="font-display mt-4 text-4xl leading-tight sm:text-6xl">
               Arabian depth, modern restraint.
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-neutral-300">
@@ -284,7 +203,7 @@ export function Storefront() {
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-neutral-500">
               Fragrance Architecture
             </p>
-            <h2 className="font-display mt-4 text-5xl leading-tight">Designed like atmosphere.</h2>
+            <h2 className="font-display mt-4 text-4xl leading-tight sm:text-5xl">Designed like atmosphere.</h2>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
             {categories.slice(0, 6).map((category, index) => (
@@ -343,7 +262,7 @@ export function Storefront() {
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-500">
               Newsletter
             </p>
-            <h2 className="font-display mt-4 text-5xl">Lab notes, launches, private drops.</h2>
+            <h2 className="font-display mt-4 text-4xl sm:text-5xl">Lab notes, launches, private drops.</h2>
           </div>
           <form className="flex flex-col justify-center gap-3 sm:flex-row">
             <label className="sr-only" htmlFor="newsletter-email">
@@ -373,27 +292,6 @@ export function Storefront() {
   );
 }
 
-function IconLink({
-  href,
-  label,
-  children
-}: {
-  href: string;
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <Link
-      href={href}
-      className="relative grid h-11 w-11 place-items-center rounded-full border border-neutral-200 bg-white transition hover:border-black"
-      aria-label={label}
-      title={label}
-    >
-      {children}
-    </Link>
-  );
-}
-
 function SectionHeader({
   eyebrow,
   title,
@@ -415,7 +313,7 @@ function SectionHeader({
         >
           {eyebrow}
         </p>
-        <h2 className="font-display mt-3 max-w-2xl text-5xl leading-tight">{title}</h2>
+        <h2 className="font-display mt-3 max-w-2xl text-4xl leading-tight sm:text-5xl">{title}</h2>
       </div>
       {actionHref ? (
         <Link
@@ -455,7 +353,7 @@ function CollectionPanel({
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 p-8 text-white">
-        <h3 className="font-display text-5xl">{title}</h3>
+        <h3 className="font-display text-4xl sm:text-5xl">{title}</h3>
         <p className="mt-4 max-w-md text-sm leading-7 text-neutral-200">{text}</p>
       </div>
     </Link>
